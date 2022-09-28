@@ -82,3 +82,11 @@ Out of the three descriptors, the material descriptor has a strict binding table
 | `location(layout = 21) in vec3` | `XENON_INSTANCE_INPUT_POSITION`      | This is where the engine will provide the shader with the instance position data. This is submitted to the engine when instancing a model. Note that the only accepted data type is `vec3` and the element type will be `float`.  |
 | `location(layout = 22) in vec3` | `XENON_INSTANCE_INPUT_ROTATION`      | This is where the engine will provide the shader with the instance rotation data. This is submitted to the engine when instancing a model. Note that the only accepted data type is `vec3` and the element type will be `float`.  |
 | `location(layout = 23) in vec3` | `XENON_INSTANCE_INPUT_SCALE`         | This is where the engine will provide the shader with the instance scale data. This is submitted to the engine when instancing a model. Note that the only accepted data type is `vec3` and the element type will be `float`.     | 
+
+## Fragment Shader
+The fragment shader inputs don't have any restrictions or any convention that the user needs to follow. However, there is a strict set of rules which needs to be followed for fragment shader outputs.
+| SPIR-V GLSL                      | Output type   | Description                                                                                                        |
+|----------------------------------|---------------|--------------------------------------------------------------------------------------------------------------------|
+| `layout(location = 0) out vec4`  | Color         | This fragment shader output is used for the color buffer.                                                          |
+| `layout(location = 1) out float` | Mouse Picking | This fragment shader output is used for the ID buffer. This ID buffer is then used for mouse picking.              |
+| `layout(location = 2) out vec3`  | Normal        | This fragment shader output is used for the normal buffer. This image contains the normal value for a given pixel. |
