@@ -1,10 +1,14 @@
 Shaders are used for multiple purposes. They are used to position vertices in the 3D space (vertex shaders), color pixels (fragment shaders) and even for general purposes (compute shaders). In Xenon, there are some rules to follow when building your shader. The bindings, inputs and some outputs are defined to have some properties which developers need to be aware of.
 
 ## Resources
-Resources to the shaders are passed with two descriptors.
+Resources to the shaders are passed with three descriptors.
 1. `location(set = 0, binding = x)` is used to pass in the camera buffers.
-2. `location(set = 1, binding = x)` is used to pass in user data (buffers and storage images).
+2. `location(set = 1, binding = x)` is used to pass in user data (uniform buffers, storage buffers and images).
 3. `location(set = 2, binding = x)` is used to pass in material data (buffers and textures).
+
+The camera descriptor depends on the `Xenon::Camera` class, and all of its inherited classes (the two provided classes (`Xenon::MonoCamera`, `Xenon::StereoCamera`) and any custom user-defined classes).
+
+The user data descriptor does not have any binding order. This depends on what the user wants to input the shader. This may include any uniform data (like the model matrix), lighting information, or any other information which the shaders might need.
 
 Out of the three descriptors, the material descriptor has a strict binding table.
 | SPIR-V GLSL                                            | Xenon resource type                         | Description                                                                                              |
