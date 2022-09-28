@@ -7,6 +7,48 @@ Resources to the shaders are passed with two descriptors.
 3. `location(set = 2, binding = x)` is used to pass in material data (buffers and textures).
 
 Out of the three descriptors, the material descriptor has a strict binding table.
+| SPIR-V GLSL                                            | Xenon resource type                         | Description                                                                                              |
+|--------------------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| `location(set = 2, binding = 0) uniform sampler2D`     | `::Xenon::ResourceType::Diffuse`            | This is used to pass in the diffuse image used by a mesh.                                                |
+| `location(set = 2, binding = 1) uniform sampler2D`     | `::Xenon::ResourceType::Albedo`             | This is used to pass in the albedo image used by a mesh.                                                 |
+| `location(set = 2, binding = 2) uniform sampler2D`     | `::Xenon::ResourceType::Detail`             | This is used to pass in the detail image used by a mesh.                                                 |
+| `location(set = 2, binding = 3) uniform sampler2D`     | `::Xenon::ResourceType::Gradient`           | This is used to pass in the gradient image used by a mesh.                                               |
+| `location(set = 2, binding = 4) uniform sampler2D`     | `::Xenon::ResourceType::Transparency`       | This is used to pass in the transparency image used by a mesh.                                           |
+| `location(set = 2, binding = 5) uniform sampler2D`     | `::Xenon::ResourceType::Bump`               | This is used to pass in the bump image used by a mesh.                                                   |
+| `location(set = 2, binding = 6) uniform sampler2D`     | `::Xenon::ResourceType::Normal`             | This is used to pass in the normal image used by a mesh.                                                 |
+| `location(set = 2, binding = 7) uniform sampler2D`     | `::Xenon::ResourceType::RadiosityNormal`    | This is used to pass in the radiosity normal image used by a mesh.                                       |
+| `location(set = 2, binding = 8) uniform sampler2D`     | `::Xenon::ResourceType::Displacement`       | This is used to pass in the displacement image used by a mesh.                                           |
+| `location(set = 2, binding = 9) uniform sampler2D`     | `::Xenon::ResourceType::Height`             | This is used to pass in the height map image used by a mesh.                                             |
+| `location(set = 2, binding = 10) uniform sampler2D`    | `::Xenon::ResourceType::VectorDisplacement` | This is used to pass in the vector displacement map image used by a mesh.                                |
+| `location(set = 2, binding = 11) uniform sampler2D`    | `::Xenon::ResourceType::Wrinkle`            | This is used to pass in the wrinkle map image used by a mesh.                                            |
+| `location(set = 2, binding = 12) uniform sampler2D`    | `::Xenon::ResourceType::Parallax`           | This is used to pass in the parallax image used by a mesh.                                               |
+| `location(set = 2, binding = 13) uniform sampler2D`    | `::Xenon::ResourceType::DuDv`               | This is used to pass in the DuDv image used by a mesh.                                                   |
+| `location(set = 2, binding = 14) uniform sampler2D`    | `::Xenon::ResourceType::Flow`               | This is used to pass in the flow map image used by a mesh.                                               |
+| `location(set = 2, binding = 15) uniform sampler2D`    | `::Xenon::ResourceType::Curvature`          | This is used to pass in the curvature image used by a mesh.                                              |
+| `location(set = 2, binding = 16) uniform sampler2D`    | `::Xenon::ResourceType::Specular`           | This is used to pass in the specular image used by a mesh.                                               |
+| `location(set = 2, binding = 17) uniform sampler2D`    | `::Xenon::ResourceType::Gloss`              | This is used to pass in the gloss image used by a mesh.                                                  |
+| `location(set = 2, binding = 18) uniform sampler2D`    | `::Xenon::ResourceType::Roughness`          | This is used to pass in the roughness image used by a mesh.                                              |
+| `location(set = 2, binding = 19) uniform sampler2D`    | `::Xenon::ResourceType::Reflectivity`       | This is used to pass in the reflectivity image used by a mesh.                                           |
+| `location(set = 2, binding = 20) uniform sampler2D`    | `::Xenon::ResourceType::Metallic`           | This is used to pass in the metallic image used by a mesh.                                               |
+| `location(set = 2, binding = 21) uniform sampler2D`    | `::Xenon::ResourceType::Anisotrophic`       | This is used to pass in the anisotrophy image used by a mesh.                                            |
+| `location(set = 2, binding = 22) uniform sampler2D`    | `::Xenon::ResourceType::BRDF`               | This is used to pass in the bidirectional reflectance distribution function (BRDF) image used by a mesh. |
+| `location(set = 2, binding = 23) uniform sampler2D`    | `::Xenon::ResourceType::Fresnel`            | This is used to pass in the fresnel image used by a mesh.                                                |
+| `location(set = 2, binding = 24) uniform samplerCube`  | `::Xenon::ResourceType::CubeMap`            | This is used to pass in the cubemap image used by a mesh.                                                |
+| `location(set = 2, binding = 25) uniform samplerCube`  | `::Xenon::ResourceType::DiffuselyCubeMap`   | This is used to pass in the diffusely cubemap image used by a mesh.                                      |
+| `location(set = 2, binding = 26) uniform ssamplerCube` | `::Xenon::ResourceType::SphericalEnvMap`    | This is used to pass in the spherical environment map image used by a mesh.                              |
+| `location(set = 2, binding = 27) uniform sampler2D`    | `::Xenon::ResourceType::LightMap`           | This is used to pass in the light map image used by a mesh.                                              |
+| `location(set = 2, binding = 28) uniform sampler2D`    | `::Xenon::ResourceType::AmbientOcclusion`   | This is used to pass in the ambient occlusion image used by a mesh.                                      |
+| `location(set = 2, binding = 29) uniform sampler2D`    | `::Xenon::ResourceType::CavityMap`          | This is used to pass in the cavity map image used by a mesh.                                             |
+| `location(set = 2, binding = 30) uniform sampler2D`    | `::Xenon::ResourceType::Emissive`           | This is used to pass in the emissive image used by a mesh.                                               |
+| `location(set = 2, binding = 31) uniform sampler2D`    | `::Xenon::ResourceType::Thickness`          | This is used to pass in the thickness image used by a mesh.                                              |
+| `location(set = 2, binding = 32) uniform`              | `::Xenon::ResourceType::UserDefined_0`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 33) uniform`              | `::Xenon::ResourceType::UserDefined_1`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 34) uniform`              | `::Xenon::ResourceType::UserDefined_2`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 35) uniform`              | `::Xenon::ResourceType::UserDefined_3`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 36) uniform`              | `::Xenon::ResourceType::UserDefined_4`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 37) uniform`              | `::Xenon::ResourceType::UserDefined_5`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 38) uniform`              | `::Xenon::ResourceType::UserDefined_6`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
+| `location(set = 2, binding = 39) uniform`              | `::Xenon::ResourceType::UserDefined_7`      | This is used to pass in any user attached image used by a mesh. This can be anything.                    |
 
 ## Vertex Shader
 ### Inputs
