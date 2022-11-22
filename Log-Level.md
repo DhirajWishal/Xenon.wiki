@@ -1,0 +1,11 @@
+## Xenon log level
+
+Xenon has 5 levels of logging.
+
+| Log level | Log title   | Description                                                                                                                                                                                                                                                |
+|-----------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|         0 | FATAL       | Only critical errors are logged to the console. This errors will cause internal errors and maybe due to unsupported formats or any other data that the backend(s) deemed unsuitable for usage.                                                             |
+|         1 | ERROR       | This level shows only errors and critical (fatal) errors. This maybe from critical internal errors, and from any other error from the backend which might cause bugs within the application. Note that levels above this might result in performance hits. |
+|         2 | WARNING     | This level shows errors, critical errors and warnings. Warnings are internal errors which does not result in an error immediatly, but might result in on later on.                                                                                         |
+|         3 | INFORMATION | This level shows errors, critical errors, warnings and information. This information contains data mainly for debugging.                                                                                                                                   |
+|         4 | TRACE       | This level contains trace logs, and everything before this. Trace logs are for debugging only and should not be enabled when on release.                                                                                                                   |
