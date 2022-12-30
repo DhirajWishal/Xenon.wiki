@@ -1,0 +1,5 @@
+Xenon uses HLSL 2021 to write shaders. Shaders are compiled and stored in header files, inside a global variable. When configuring CMake, these files are generated (yes, shaders are also compiled). To use this feature, include the `Tools/CMake/ShaderCompiler.CMake` file and call the `CompileHLSL()` function by passing the directory where all the HLSL files are stored. The function will recursively iterate over all the HLSL source files in the directory and compile them.
+
+Note that any HLSL file that doesn't contain an entry point (the "main" function) should have the `.hlsli` extension.
+
+To use the shader, include the respective header file and use the generated create function to create the `Xenon::Backend::Shader` object. For example, if the shader file is `Geometry.vert.hlsl`, the output file will be `Geometry.vert.hpp`. Inside, the create function will be `Xenon::Generated::CreateShaderGeometry_vert()`
