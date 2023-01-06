@@ -8,3 +8,12 @@ This repository uses a bunch of branches, which contain some information about w
 * `quickfix/`: This is a folder that contains quick fixes that don't need a formal issue or anything else. For dumb issues that we make as hoomans...
 * `cleanup`: This is a single branch and is used when doing maintenance things on the codebase.
 * `dev`: This is the main development branch. This is where we actively develop things before finally merging into `release`.
+
+## How to name a branch?
+There are a few rules to follow when creating a branch.
+
+1. New branches always require a folder.
+2. If a branch is created for a single issue, the branch name should be `<folder>/issue-<issue number>` where the `<folder>` is the appropriate folder the issue's fix or improvement falls into, and `<issue number>` is the issue's number (denoted as `#n` in the issue).
+3. If a branch is created as a new feature, or an issue is not created for it, make sure that it still has a folder and the branch name should be meaningful.
+4. Re-use branches whenever necessary.
+5. Don't you dare create new folders! Please use the available folders to create new branches.
