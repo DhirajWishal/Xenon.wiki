@@ -9,7 +9,7 @@ This repository uses a bunch of branches, which contain some information about w
 * `cleanup`: This is a single branch and is used when doing maintenance things on the codebase.
 * `dev`: This is the main development branch. This is where we actively develop things before finally merging into `release`.
 
-## How to name a branch?
+## How to create a branch?
 There are a few rules to follow when creating a branch.
 
 1. New branches always require a folder.
